@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Follows the system so the window behind Compose matches the scheme Compose picks;
          a fixed light or dark parent here shows as a flash of the wrong colour at launch. -->
     <style name="Theme.Babymonitor" parent="@android:style/Theme.DeviceDefault.DayNight" >
@@ -8,5 +8,7 @@
         <!-- The surface Compose will paint anyway, so the launch window is already that colour
              rather than the device default's white. -->
         <item name="android:windowBackground">@color/md_surface_light</item>
+        <!-- The bottom slot of the Android 12+ launch screen; older versions ignore it. -->
+        <item name="android:windowSplashScreenBrandingImage" tools:targetApi="31">@drawable/splash_brand</item>
     </style>
 </resources>

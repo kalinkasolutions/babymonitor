@@ -3,6 +3,8 @@ package ch.kalinka.babymonitor.ui.settings
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,10 +34,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ch.kalinka.babymonitor.BuildConfig
+import ch.kalinka.babymonitor.R
 import androidx.compose.runtime.remember
 import ch.kalinka.babymonitor.device.signingKeyId
 import ch.kalinka.babymonitor.media.MonitorViewModel
@@ -297,6 +301,16 @@ private fun About() {
     val signer = remember(context) { signingKeyId(context) }
     val build = "${BuildConfig.VERSION_NAME} (${BuildConfig.COMMIT}) · $signer"
 
+    // Night variants of both drawables carry the light-on-dark colours.
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Image(painterResource(R.drawable.brand_icon), contentDescription = null, modifier = Modifier.height(32.dp))
+        Image(painterResource(R.drawable.brand_text), contentDescription = "kalinkasolutions", modifier = Modifier.height(16.dp))
+    }
+
+    Spacer(Modifier.height(8.dp))
     Text(
         text = "Babymonitor $build",
         style = MaterialTheme.typography.bodyMedium,
